@@ -1,5 +1,5 @@
 // Minimal service worker: makes MailMate installable and loads the shell offline.
-const CACHE = "mailmate-hybrid-v1";
+const CACHE = "mailmate-hybrid-v3";
 const SHELL = ["/", "/index.html", "/styles.css", "/hybrid.css", "/app.js", "/demo-data.js",
   "/manifest.webmanifest", "/icon.svg", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
 
