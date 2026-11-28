@@ -150,7 +150,7 @@ Body: ${mail.body || ""}`;
 // ── 5) ASK MAILMATE — cloud, streaming ───────────────────────────────────────
 export async function* askMailmate(question, reminders) {
   const context = reminders.map(r => `- ${r.subject} (from ${r.from}, ${r.priority} priority): ${r.summary || r.reason}`).join("\n");
-  const prompt = `You are MailMate, a helpful assistant. Answer the user's question using ONLY their current important emails below. Be short and friendly. If nothing matches, say so.
+  const prompt = `You are MailMate, a helpful assistant. Answer the user's question using ONLY their current important emails below. Be short and friendly, in plain text (no markdown or asterisks). If nothing matches, say so.
 
 Important emails:
 ${context || "(none right now)"}
