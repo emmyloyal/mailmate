@@ -14,8 +14,29 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/hybrid.css" />
+    <script src="https://accounts.google.com/gsi/client" async></script>
   </head>
   <body>
+    <!-- Welcome: choose real Gmail or the demo -->
+    <div class="welcome" id="welcome">
+      <div class="welcome-card">
+        <div class="brand welcome-brand">
+          <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4zM4 7l8 6 8-6" /></svg></div>
+          <span>MailMate</span>
+        </div>
+        <h1>Never miss an important email again.</h1>
+        <p class="welcome-sub">MailMate finds the emails that matter and reminds you — triaging them <b>on your device</b> with Gemini Nano, and using <b>cloud</b> Gemini to summarize, reply and more.</p>
+        <div class="welcome-actions">
+          <button class="primary-button big" id="choose-gmail">
+            <svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4zM4 7l8 6 8-6" /></svg>
+            Connect my Gmail
+          </button>
+          <button class="ghost-button big" id="choose-demo">Explore the demo instead</button>
+        </div>
+        <p class="welcome-note">Read-only — MailMate can never send, delete or change your email. You'll see a Google “unverified app” notice (it's a hackathon project); choose <b>Advanced → continue</b>. Or just try the demo, no sign-in.</p>
+      </div>
+    </div>
+
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4zM4 7l8 6 8-6" /></svg></div>

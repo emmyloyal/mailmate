@@ -218,6 +218,35 @@ $("enable-device").addEventListener("click", async e => {
   toast(ok ? "On-device AI ready — triage runs privately on your device" : "On-device not available here; triage uses the cloud");
 });
 
+// ── welcome: real Gmail vs demo ──────────────────────────────────────────
+const welcome = $("welcome");
+$("choose-demo").addEventListener("click", () => welcome.classList.add("hidden"));
+
+$("choose-gmail").addEventListener("click", async () => {
+  const btn = $("choose-gmail");
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Connecting…';
+  try {
+    const gmail = await import("./gmail.js");
+    await gmail.connect();
+    btn.innerHTML = '<span class="spin"></span> Reading your inbox…';
+    const real = await gmail.fetchInbox(12);
+    welcome.classList.add("hidden");
+    if (!real.length) return toast("No recent emails found — showing the demo instead.");
+    emails = real.map(e => ({ ...e, triaged: false, important: null, priority: null, reason: "", source: "", summary: "" }));
+    document.querySelector(".profile strong").textContent = "Your Gmail";
+    document.querySelector(".profile span").textContent = `${real.length} recent emails`;
+    $("view-eyebrow").textContent = "Your Gmail";
+    render();
+    toast('Connected! Click "Scan inbox with AI".');
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = original;
+    toast(`Couldn't connect: ${err.message}`);
+  }
+});
+
 // ── init ─────────────────────────────────────────────────────────────────
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 // Detect whether the browser can even do on-device AI (Chrome 139+ with the flag).

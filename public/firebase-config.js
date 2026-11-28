@@ -31,3 +31,7 @@ export const APPCHECK_DEBUG_TOKEN = "e413b016-b5a0-4fcd-9c42-79cdbf58efc1";
 // Optional: your reCAPTCHA Enterprise site key for App Check in production.
 // Leave empty while developing — the debug token covers localhost.
 export const RECAPTCHA_SITE_KEY = "";
+
+// Google OAuth web client ID — lets the app read the user's REAL Gmail (read-only, client-side).
+// Add this site's URL to the client's "Authorized JavaScript origins" in Google Cloud Console.
+export const GOOGLE_CLIENT_ID = "772718297196-s7t1r0rpefr6a3auo1rjcsvmaot93529.apps.googleusercontent.com";
