@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172b3a" />
+    <meta name="description" content="MailMate finds the emails that matter and reminds you — with on-device + cloud hybrid AI." />
+    <title>MailMate — Hybrid AI email reminders</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/hybrid.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4zM4 7l8 6 8-6" /></svg></div>
+        <span>MailMate</span>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="inbox">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 14h5l2 2h2l2-2h5" /></svg>
+          <span>Inbox</span><b id="inbox-count">0</b>
+        </button>
+        <button class="nav-item" data-view="important">
+          <svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0" /></svg>
+          <span>Reminders</span><b id="important-count">0</b>
+        </button>
+        <button class="nav-item" data-view="ask">
+          <svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" /></svg>
+          <span>Ask MailMate</span>
+        </button>
+      </nav>
+
+      <div class="hybrid-panel">
+        <p class="hybrid-title">Hybrid AI</p>
+        <div class="hybrid-row"><span class="dot" id="dot-device"></span><span id="device-label">On-device: checking…</span></div>
+        <div class="hybrid-row"><span class="dot on"></span><span>Cloud: Gemini 3.8 Flash</span></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="profile">
+          <div class="avatar">You</div>
+          <div><strong>Demo inbox</strong><span>8 sample emails</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- INBOX / REMINDERS -->
+      <section id="view-list">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="view-eyebrow">Demo inbox</p>
+            <h1 id="view-title">Your inbox</h1>
+          </div>
+          <button class="primary-button" id="scan-btn">
+            <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" /></svg>
+            Scan inbox with AI
+          </button>
+        </header>
+
+        <section class="hybrid-explainer" id="explainer">
+          <div>
+            <strong>How the hybrid AI works</strong>
+            <p>Each email is first triaged <b>on your device</b> (Gemini Nano) — instant and private, the text never leaves your browser. Tap a reminder for the <b>cloud</b> Gemini features: summary, draft reply, to-dos and reading attachments.</p>
+          </div>
+          <button class="ghost-button" id="enable-device">Enable on-device AI</button>
+        </section>
+
+        <div class="stats">
+          <article class="stat-card"><div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></div><div><strong id="scanned-count">0</strong><span>Emails triaged</span></div></article>
+          <article class="stat-card stat-overdue"><div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0"/></svg></div><div><strong id="reminder-count">0</strong><span>Need your attention</span></div></article>
+          <article class="stat-card"><div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M4 7l1.5 12h13L19 7M4 7h16M4 7l8 6 8-6"/></svg></div><div><strong id="device-pct">0%</strong><span>Triaged on-device</span></div></article>
+        </div>
+
+        <div class="mail-list" id="mail-list"></div>
+      </section>
+
+      <!-- ASK MAILMATE -->
+      <section id="view-ask" hidden>
+        <header class="topbar"><div><p class="eyebrow">Cloud · Gemini 3.8 Flash</p><h1>Ask MailMate</h1></div></header>
+        <p class="ask-hint">Ask about your important emails — e.g. "What's due this week?" or "Anything about money?"</p>
+        <div class="chat" id="chat"></div>
+        <form class="chat-form" id="chat-form">
+          <input id="chat-input" placeholder="Ask about your important emails…" autocomplete="off" />
+          <button class="primary-button" type="submit">Ask</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Detail / AI actions drawer -->
+    <dialog id="detail">
+      <div class="detail-head">
+        <div><p class="eyebrow" id="detail-from"></p><h2 id="detail-subject"></h2></div>
+        <button class="icon-button" id="detail-close" aria-label="Close">&times;</button>
+      </div>
+      <p class="detail-body" id="detail-body"></p>
+      <div class="detail-actions">
+        <button class="ghost-button" data-ai="summary">✨ Summarize</button>
+        <button class="ghost-button" data-ai="reply">↩ Draft a reply</button>
+        <button class="ghost-button" data-ai="todos">☑ Extract to-dos</button>
+        <button class="ghost-button" data-ai="attachment" id="attachment-btn" hidden>📎 Read attachment</button>
+      </div>
+      <div class="ai-output" id="ai-output" hidden></div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <input type="file" id="file-input" accept="image/png,image/jpeg" hidden />
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
