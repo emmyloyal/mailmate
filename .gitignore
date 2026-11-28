@@ -1,3 +1,6 @@
 node_modules/
 .firebase/
 *.log
+
+mailmate-demo.mp4
+*.mp4
