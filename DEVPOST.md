@@ -46,4 +46,4 @@ How to apply Firebase AI Logic hybrid inference to a real workflow — matching 
 Background inbox watching with push reminders, running more of the triage fully on-device as the models grow, and reminders that escalate until you reply.
 
 ## Built with
-`firebase` · `firebase-ai-logic` · `gemini` · `gemini-nano` · `app-check` · `firebase-hosting` · `javascript` · `pwa` · `gmail-api` · `google-identity-services` · `html` · `css`
+firebase · firebase-ai-logic · gemini · gemini-nano · app-check · firebase-hosting · javascript · pwa · gmail-api · google-identity-services · html · css
