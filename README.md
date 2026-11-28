@@ -108,5 +108,4 @@ public/firebase-config.js Firebase config + model + App Check token
 public/index.html + css   the dashboard (PWA)
 firebase.json             Firebase Hosting config
 docs/                     screenshots
-SUBMISSION.md             pitch + demo-video script
 ```
